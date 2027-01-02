@@ -26,3 +26,21 @@ to servers you trust: prompts and tool results are sent to that server.
 The model must support Ollama's tool-calling API.
 
 Run the tests with `python3 -m unittest discover -s tests`.
+
+## C# agent
+
+The C# implementation offers the same calculator, UTC clock, conversation
+history, and bounded tool calls. It requires the .NET 11 SDK and a running
+Ollama server with a tool-capable model:
+
+```sh
+dotnet run --project csharp/AgentHarness -- --model qwen2.5:7b
+dotnet run --project csharp/AgentHarness -- --prompt "What is 23 times 17?"
+```
+
+It also accepts `--url` and `--max-tool-rounds`, with the same defaults as the
+Python agent. Run its dependency-free tests with:
+
+```sh
+dotnet run --project csharp/AgentHarness.Tests
+```
